@@ -1481,25 +1481,30 @@ run();
 // ?member / ?buy / ?shop → 直接滚到代充会员卡片并高亮一下
 const qp=new URLSearchParams(location.search);
 if(qp.has("member")||qp.has("buy")||qp.has("shop")){
-  let tries=0, done=false;
-  const go=(smooth)=>{
+  // 只定位一次：页面加载后等布局稳定再滚，滚完就彻底停止，
+  // 绝不在用户手动滚动后再次拽回（否则用户没法往上翻）。
+  let tries=0;
+  const go=()=>{
     const s=document.getElementById("shop");
-    if(!s)return false;
+    if(!s) return false;
     const r=s.getBoundingClientRect();
-    if(r.top>=-40 && r.top<=innerHeight*0.55){ // 已定位
-      if(!done){done=true;
-        s.animate([{boxShadow:"0 0 0 4px rgba(255,209,102,.9)"},{boxShadow:"0 0 0 4px rgba(255,209,102,0)"}],
-                   {duration:2200,easing:"ease-out"});}
+    // 已经进入视野就视为完成，不再滚动
+    if(r.top>=-40 && r.top<=innerHeight*0.9){
+      s.animate([{boxShadow:"0 0 0 4px rgba(255,209,102,.9)"},{boxShadow:"0 0 0 4px rgba(255,209,102,0)"}],
+                 {duration:2200,easing:"ease-out"});
       return true;
     }
-    window.scrollTo({top:s.offsetTop-16,behavior:smooth?"smooth":"auto"});
+    window.scrollTo({top:s.offsetTop-16,behavior:"smooth"});
     return false;
   };
+  // 用户一旦主动滚动/触摸，立刻取消自动定位，把控制权交还用户
+  let userMoved=false;
+  const onUserMove=()=>{userMoved=true;};
+  window.addEventListener("wheel",onUserMove,{passive:true,once:true});
+  window.addEventListener("touchstart",onUserMove,{passive:true,once:true});
   const t=setInterval(()=>{
-    tries++;
-    if(go(tries<4)||tries>40) clearInterval(t);
-  },400);
-  document.addEventListener("diag:done",()=>{tries=0;}); // 检测完成后重新校准（布局会变高）
+    if(userMoved || go() || ++tries>12) clearInterval(t);
+  },350);
 }
 
 // 深链入口：?q=err300 / #err300 —— 等首屏布局稳定后再跳
