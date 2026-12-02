@@ -114,6 +114,12 @@
   .faq .faqbody{color:#c8ced6;font-size:13.5px;line-height:1.75;margin-top:8px}
   .warnbox{background:#2a1f0d;border:1px solid #7a4a00;color:#ffcc80;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7}
   .sub{text-align:center;color:#4a5560;font-size:11.5px;margin:16px 0 4px}
+  .ja{display:none}
+  body.show-ja .zh{display:none}
+  body.show-ja .ja{display:inline}
+  .langsw{display:inline-flex;gap:0;border:1px solid #333a44;border-radius:999px;overflow:hidden;margin:0 0 10px}
+  .langsw button{border:0;border-radius:0;padding:5px 12px;font-size:11.5px;margin:0;background:#232830;color:#9aa3ad;cursor:pointer}
+  .langsw button.on{background:#2b6cff;color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -193,29 +199,32 @@
     <h2 style="margin-top:0">会员权益对比（FOD 官方）</h2>
     <div class="note" style="margin:0 0 10px">以下为 FOD 官网各档权益对比，下单前请确认需求。</div>
     <div style="overflow-x:auto">
+    <div class="langsw" id="langsw">
+      <button type="button" class="on" onclick="setLang('zh')">中文</button><button type="button" onclick="setLang('ja')">日本語</button>
+    </div>
     <table style="width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap">
       <thead><tr style="color:#9aa3ad">
-        <th style="text-align:left;padding:6px 4px;border-bottom:1px solid #2a2f37">项目</th>
-        <th style="padding:6px 4px;border-bottom:1px solid #2a2f37">带广告</th>
-        <th style="padding:6px 4px;border-bottom:1px solid #2a2f37">免广告</th>
-        <th style="padding:6px 4px;border-bottom:1px solid #2a2f37;color:#9aa3ad">MAX<br><span style="font-size:10px;color:#6f7883">暂未上架</span></th>
+        <th style="text-align:left;padding:6px 4px;border-bottom:1px solid #2a2f37"><span class="zh">项目</span><span class="ja">項目</span></th>
+        <th style="padding:6px 4px;border-bottom:1px solid #2a2f37"><span class="zh">带广告</span><span class="ja">広告あり</span></th>
+        <th style="padding:6px 4px;border-bottom:1px solid #2a2f37"><span class="zh">免广告</span><span class="ja">広告なし</span></th>
+        <th style="padding:6px 4px;border-bottom:1px solid #2a2f37;color:#9aa3ad"><span class="zh">MAX</span><span class="ja">MAX</span><br><span style="font-size:10px;color:#6f7883"><span class="zh">暂未上架</span><span class="ja">未公開</span></span></th>
       </tr></thead>
       <tbody style="color:#c8ced6">
-        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)">广告</td>
-            <td style="text-align:center;color:#f1c40f">あり</td><td style="text-align:center;color:#2ecc71">なし</td><td style="text-align:center;color:#2ecc71">なし</td></tr>
-        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)">動画見放題</td>
+        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)"><span class="zh">广告</span><span class="ja">広告</span></td>
+            <td style="text-align:center;color:#f1c40f"><span class="zh">有</span><span class="ja">あり</span></td><td style="text-align:center;color:#2ecc71"><span class="zh">无</span><span class="ja">なし</span></td><td style="text-align:center;color:#2ecc71"><span class="zh">无</span><span class="ja">なし</span></td></tr>
+        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)"><span class="zh">视频点播</span><span class="ja">動画見放題</span></td>
             <td style="text-align:center">1万本以上</td><td style="text-align:center">10万本以上</td><td style="text-align:center">10万本以上</td></tr>
-        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)">雑誌200誌以上</td>
+        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)"><span class="zh">200种以上杂志</span><span class="ja">雑誌200誌以上</span></td>
             <td style="text-align:center;color:#e74c3c">×</td><td style="text-align:center;color:#2ecc71">〇</td><td style="text-align:center;color:#2ecc71">〇</td></tr>
-        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)">毎月ポイント</td>
+        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)"><span class="zh">每月积分</span><span class="ja">毎月ポイント</span></td>
             <td style="text-align:center">100pt</td><td style="text-align:center">300pt</td><td style="text-align:center;color:#2ecc71">1,200pt</td></tr>
-        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)">ダウンロード</td>
+        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)"><span class="zh">下载</span><span class="ja">ダウンロード</span></td>
             <td style="text-align:center;color:#e74c3c">×</td><td style="text-align:center;color:#2ecc71">〇</td><td style="text-align:center;color:#2ecc71">〇</td></tr>
-        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)">同時視聴</td>
+        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)"><span class="zh">同时观看</span><span class="ja">同時視聴</span></td>
             <td style="text-align:center">2台</td><td style="text-align:center">4台</td><td style="text-align:center">4台</td></tr>
-        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)">FODフライデイ</td>
+        <tr><td class="k" style="padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.04)"><span class="zh">FOD星期五</span><span class="ja">FODフライデイ</span></td>
             <td style="text-align:center;color:#e74c3c">×</td><td style="text-align:center;color:#2ecc71">〇</td><td style="text-align:center;color:#2ecc71">〇</td></tr>
-        <tr><td class="k" style="padding:5px 4px">マンガSTEP還元率</td>
+        <tr><td class="k" style="padding:5px 4px"><span class="zh">漫画STEP返利率</span><span class="ja">マンガSTEP還元率</span></td>
             <td style="text-align:center">10~20%</td><td style="text-align:center">10~20%</td><td style="text-align:center;color:#2ecc71">20%</td></tr>
       </tbody>
     </table>
@@ -372,6 +381,13 @@
 </div>
 
 <script>
+function setLang(l){
+  document.body.classList.toggle('show-ja',l==='ja');
+  var sw=document.getElementById('langsw');
+  if(sw)[...sw.querySelectorAll('button')].forEach(function(b){b.classList.toggle('on',b.textContent===(l==='ja'?'日本語':'中文'));});
+  try{localStorage.setItem('fod_lang',l);}catch(e){}
+}
+try{if(localStorage.getItem('fod_lang')==='ja')setLang('ja');}catch(e){}
 function cp(btn){
   var t=btn.getAttribute('data-copy')||'';
   var done=function(){var o=btn.textContent;btn.textContent='✓ 已复制';setTimeout(function(){btn.textContent=o;},1500);};
