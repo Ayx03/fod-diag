@@ -120,6 +120,12 @@
   .langsw{display:inline-flex;gap:0;border:1px solid #333a44;border-radius:999px;overflow:hidden;margin:0 0 10px}
   .langsw button{border:0;border-radius:0;padding:5px 12px;font-size:11.5px;margin:0;background:#232830;color:#9aa3ad;cursor:pointer}
   .langsw button.on{background:#2b6cff;color:#fff;font-weight:700}
+  .qrcards{display:flex;gap:10px;flex-wrap:wrap}
+  .qrcard{flex:1;min-width:130px;background:#fff;border-radius:12px;padding:10px;text-align:center;color:#222}
+  .qrcard img{width:100%;max-width:150px;height:auto;border-radius:6px;cursor:zoom-in;display:block;margin:0 auto}
+  .qrcard .t{font-size:12px;font-weight:700;margin:6px 0 2px}
+  .qrcard .d{font-size:10.5px;color:#666;line-height:1.5}
+  #qrmodal img{max-width:90vw;max-height:80vh;border-radius:10px}
 </style>
 </head>
 <body>
@@ -169,6 +175,30 @@
     <a class="p" href="https://weidian.com/?userid=1790943727" target="_blank" rel="noopener">微店 · 免广告<span>商品已下架 · 进店联系客服</span></a>
     <a class="p" href="https://m.tb.cn/h.jR2IBI6?tk=O6oQ6chub7h" target="_blank" rel="noopener">闲鱼 · 带广告<span>直达商品</span></a>
     <a class="p" href="https://m.tb.cn/h.jR2Iiap?tk=h8gn6chuLUU" target="_blank" rel="noopener">闲鱼 · 免广告<span>直达商品</span></a>
+  </div>
+
+  <div class="card" style="margin:12px 0 0;background:#1a1d22">
+    <h2 style="margin-top:0">扫码 / 微信直达</h2>
+    <div style="font-size:12px;color:#9aa3ad;line-height:1.6;margin-bottom:10px">
+      手机可长按图片保存，再到微信 / 抖音里「从相册扫码」；或直接复制下面的链接在微信里发给任何人，点开即达。
+    </div>
+    <div class="qrcards">
+      <div class="qrcard">
+        <img src="./weidian-qr.png" alt="微店二维码" onclick="zoomQR(this)">
+        <div class="t">微店（微信扫码）</div>
+        <div class="d">微信扫 · 若小程序内看不到商品，用浏览器打开</div>
+      </div>
+      <div class="qrcard">
+        <img src="./douyin-qr.png" alt="抖音小店二维码" onclick="zoomQR(this)">
+        <div class="t">抖音小店</div>
+        <div class="d">抖音 App 扫码进店</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;padding:10px 12px;background:#232830;border-radius:10px;border:1px solid #2a2f37">
+      <div style="font-size:12px;color:#9aa3ad">微信小程序链接（在微信里发给任何人，点开直达微店）</div>
+      <div style="font-size:12px;color:#7fd1ff;margin:4px 0 6px;word-break:break-all;line-height:1.5" id="wxlink">#小程序://微店买买/j1y0fGByVdyxfYJ</div>
+      <button class="copybtn" type="button" data-copy="#小程序://微店买买/j1y0fGByVdyxfYJ" onclick="cp(this)">复制小程序链接</button>
+    </div>
   </div>
 
   <div class="card" style="margin:12px 0 0;background:#1a1d22">
@@ -393,7 +423,16 @@
   <div class="sub">本页仅做下单引导 · 不收集、不上传您的任何信息 · build 1108-2147</div>
 </div>
 
+<div id="qrmodal" style="position:fixed;inset:0;background:#000e;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column" onclick="this.style.display='none'">
+  <img id="qrbig" src="" alt="二维码大图">
+  <div style="color:#fff;font-size:12px;margin-top:10px">长按保存 · 点击空白处关闭</div>
+</div>
 <script>
+function zoomQR(img){
+  var m=document.getElementById('qrmodal');
+  document.getElementById('qrbig').src=img.src;
+  m.style.display='flex';
+}
 function setLang(l){
   document.body.classList.toggle('show-ja',l==='ja');
   var sw=document.getElementById('langsw');
