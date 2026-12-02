@@ -190,7 +190,7 @@
   </div>
   <div id="faqnote" style="font-size:12px;color:#6f7883;margin:-4px 0 8px"></div>
 
-  <details id="drm" data-dev="win mac">
+  <details id="faqdrm" data-dev="win mac">
     <summary style="color:#ffd166">⚠️ 提示「您必须启用 DRM」/ 浏览器不支持受保护播放</summary>
     <div class="faqbody">
       这不等于设备不支持 —— 绝大多数情况是浏览器把「受保护内容（DRM）」关掉了。
@@ -1337,8 +1337,8 @@ function faqApply(dev){
   const eff = dev==="all" ? "全部设备" : DEVNAME[dev]||dev;
   const n = shown.filter(d=>tk(d).includes(dev) && dev!=="all").length;
   $("faqnote").textContent = dev==="all"
-    ? "显示全部问题"
-    : "按「"+eff+"」显示"+(n?("，其中 "+n+" 条是该设备专属"):"")+"；切换上方按钮可看其他设备";
+    ? "当前已显示全部问题（点上方「全部」按钮可切换）"
+    : "按「"+eff+"」显示"+(n?("，其中 "+n+" 条是该设备专属"):"")+"；点上方「全部」可看所有问题";
 }
 
 document.addEventListener("click", e=>{
@@ -1365,7 +1365,7 @@ const FAQ_ALIAS = {
   "300":"err300", "err300":"err300", "error":"err300",
   "clear":"cleardata", "cleardata":"cleardata", "qingchu":"cleardata",
   "logout":"logout", "tuichu":"logout",
-  "drm":"drm", "update":"update", "register":"register",
+  "drm":"faqdrm", "update":"update", "register":"register",
   "code":"codeinvalid", "email":"emailused", "redirect":"redirect",
   "huawei":"huawei", "black":"blackshot", "quality":"quality"
 };
