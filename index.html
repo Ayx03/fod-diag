@@ -1267,9 +1267,10 @@ function buildReport(){
   }
   L.push("地区判定: " + (R.geo?(R.geo.ok?(R.geo.result?"日本 · 可正常使用":"非日本 · 会被限制"):"连不上判定服务器"):"未检测"));
   L.push("域名连通:");
-  ["fod.fujitv.co.jp","i.fod.fujitv.co.jp","waiting.id.fod.fujitv.co.jp","geo.fod.j-stream.jp"].forEach(h=>{
+  // 遍历完整 HOSTS（含 DRM 授权 / 推荐接口），别写成固定 4 条——漏掉的那两条恰好是播放必需项
+  HOSTS.forEach(([h,label])=>{
     const v=R.hosts[h];
-    L.push("  " + h + "  " + (v?(v.ok?"通 "+v.ms+"ms":"不通"):"未检测"));
+    L.push("  " + h + "  " + (v?(v.ok?"通 "+v.ms+"ms":"不通"):"未检测") + "  (" + label + ")");
   });
   L.push("DRM:");
   if(!IS_IOS) L.push("  Widevine: " + (WVL[DRM.widevine]||"不支持"));
@@ -1371,6 +1372,7 @@ const FAQ_ALIAS = {
 };
 
 function openFaq(id){
+  id = FAQ_ALIAS[id] || id;                  // 简称/旧名先解析（如 drm→faqdrm），否则会命中检测卡片的同名 div
   const el = document.getElementById(id);
   if(!el) return false;
   // 被设备筛选隐藏时，先切回「全部」，否则跳过去是一片空白
@@ -1430,8 +1432,8 @@ function renderAdvice(){
   const list = adviceFor();
   if(!list.length){ box.style.display="none"; wrap.innerHTML=""; return; }
   wrap.innerHTML = list.map(x=>
-    '<a class="ai" data-faqjump="'+x.id+'"><b>'+x.t+'</b><span>'+x.why+'</span></a>').join("");
-  list.forEach(x=>{ const el=document.getElementById(x.id); if(el) el.classList.add("adv"); });
+    '<a class="ai" data-faqjump="'+(FAQ_ALIAS[x.id]||x.id)+'"><b>'+x.t+'</b><span>'+x.why+'</span></a>').join("");
+  list.forEach(x=>{ const el=document.getElementById(FAQ_ALIAS[x.id]||x.id); if(el) el.classList.add("adv"); });
   box.style.display="";
 
   // 检测跑完后整页会长高，深链目标会被推走 —— 这里重新校准两次
