@@ -1,7 +1,7 @@
 {
-  "versionCode": 38,
-  "versionName": "4.7",
-  "size": "40.1 KB",
-  "url": "https://g.imayx.top/fod-diag/fod-diag-v4.7.apk",
-  "notes": "常见问题改为 App 内直接加载网页版：内容随网页实时更新，改文案不用再发新版本；新增「先用网页版试试」入口"
+  "versionCode": 39,
+  "versionName": "4.8",
+  "size": "40.4 KB",
+  "url": "https://g.imayx.top/fod-diag/fod-diag-v4.8.apk",
+  "notes": "商城同步闲鱼账号封禁公告：闲鱼入口置灰并提示改用微店，12-24 后自动恢复"
 }
