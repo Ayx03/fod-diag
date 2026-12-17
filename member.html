@@ -37,6 +37,8 @@
   .w2{background:linear-gradient(135deg,#f1c40f,#e67e22)}
   .w3{background:linear-gradient(135deg,#ff2442,#ff6b81)}
   .note{font-size:11.5px;color:#6f7883;margin-top:10px;line-height:1.55}
+  .xynote{background:#3a2f10;border:1px solid #8a6d1f;color:#ffd28a;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.65;margin:0 0 12px}
+  .chban{opacity:.45;pointer-events:none}
   .tip{background:#1f2733;border:1px solid #2f3d52;border-radius:12px;padding:11px 13px;
        font-size:12.5px;color:#b9c4d0;margin-bottom:12px;line-height:1.6}
   .row3{display:flex;gap:8px;margin-bottom:10px}
@@ -157,15 +159,20 @@
     FOD プレミアム 代充 · <b>带广告会员</b> / <b>免广告会员</b><br>下单前可先把上面的检测结果发我，先确认您的环境
   </div>
 
+    <div class="xynote" id="xyban">
+    ⚠️ <b>闲鱼账号被平台封禁 7 天</b>（12-17 至 12-24）：期间闲鱼私信看不到、商品也拍不了。<br>
+    请改成其他方式联系我们：优先 <b>微店</b>（多客服在线，回复最快），或小红书。<br>
+    12-24 之后闲鱼自动恢复原样，本条提示会自动消失。
+  </div>
   <div class="row3">
     <a class="ch c1" href="https://weidian.com/?userid=1790943727" target="_blank" rel="noopener"><b>微店<em class="badge">推荐</em></b><span>店名：Ayx的小店</span></a>
-    <a class="ch c2" href="https://m.tb.cn/h.jR2Je4P?tk=f3Qi6chspkx" target="_blank" rel="noopener"><b>闲鱼</b><span>用户名：Yesimagamer</span></a>
+    <a class="ch c2 chban" data-xy="ch" data-orig-class="ch c2" href="https://m.tb.cn/h.jR2Je4P?tk=f3Qi6chspkx" target="_blank" rel="noopener"><b>闲鱼</b><span data-xy="sub" data-orig-sub="用户名：Yesimagamer">账号封禁 · 12/24 恢复</span></a>
     <a class="ch c3 choff" href="https://www.xiaohongshu.com/user/profile/645cfae9000000000f006a64" target="_blank" rel="noopener"><b>小红书</b><span>见下方说明</span></a>
   </div>
 
   <div style="font-size:11.5px;color:#8b95a1;line-height:1.6;margin-bottom:10px">
     建议按顺序联系：<b style="color:#ff8fa3">微店</b>（支持多客服接管，回复最快）→
-    <b style="color:#f1c40f">闲鱼</b>（推送稳定）→
+    <span id="xysugban" style="color:#9aa3ad">闲鱼（暂停服务 · 12/24 恢复）→</span><span data-xy="sug" style="display:none"><b style="color:#f1c40f">闲鱼</b>（推送稳定）→</span>
     <b style="color:#ff6b81">小红书</b>（需 App 内从笔记下单，回复较慢）<br>
     <span style="color:#6f7883">我在闲鱼 / 小红书没回复时，可联系<b style="color:#ff8fa3">微店客服</b>（多客服转接接管，回复最快）。</span>
   </div>
@@ -173,8 +180,8 @@
   <div class="pgrid">
     <a class="p" href="https://weidian.com/item.html?itemID=7902364200&amp;spider_token=3e38" target="_blank" rel="noopener">微店 · 带广告<span>直达商品</span></a>
     <a class="p" href="https://weidian.com/?userid=1790943727" target="_blank" rel="noopener">微店 · 免广告<span>商品已下架 · 进店联系客服</span></a>
-    <a class="p" href="https://m.tb.cn/h.jR2IBI6?tk=O6oQ6chub7h" target="_blank" rel="noopener">闲鱼 · 带广告<span>直达商品</span></a>
-    <a class="p" href="https://m.tb.cn/h.jR2Iiap?tk=h8gn6chuLUU" target="_blank" rel="noopener">闲鱼 · 免广告<span>直达商品</span></a>
+    <span class="p poff" data-xy="item" data-href="https://m.tb.cn/h.jR2IBI6?tk=O6oQ6chub7h" data-label="闲鱼 · 带广告">闲鱼 · 带广告<span>账号封禁中 · 12/24 恢复</span></span>
+    <span class="p poff" data-xy="item" data-href="https://m.tb.cn/h.jR2Iiap?tk=h8gn6chuLUU" data-label="闲鱼 · 免广告">闲鱼 · 免广告<span>账号封禁中 · 12/24 恢复</span></span>
   </div>
 
   <div class="card" style="margin:12px 0 0;background:#1a1d22">
@@ -456,6 +463,32 @@ function fallback(t,done){
   try{document.execCommand('copy');done();}catch(e){}
   document.body.removeChild(a);
 }
+</script>
+<!-- 闲鱼账号临时封禁公告：到期自动恢复原样（2026-12-24 00:00 CST） -->
+<script>
+(function () {
+  var EXP = Date.parse("2026-12-24T00:00:00+08:00");
+  if (!(Date.now() >= EXP)) return;
+  var b = document.getElementById("xyban"); if (b) b.remove();
+  var sb = document.getElementById("xysugban"); if (sb) sb.remove();
+  document.querySelectorAll('[data-xy="ch"]').forEach(function (el) {
+    el.className = el.getAttribute("data-orig-class") || "ch c2";
+  });
+  document.querySelectorAll('[data-xy="sub"]').forEach(function (el) {
+    el.textContent = el.getAttribute("data-orig-sub") || "";
+  });
+  document.querySelectorAll('[data-xy="sug"]').forEach(function (el) {
+    el.style.display = "";
+  });
+  document.querySelectorAll('[data-xy="item"]').forEach(function (el) {
+    var a = document.createElement("a");
+    a.className = "p";
+    a.href = el.getAttribute("data-href");
+    a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = el.getAttribute("data-label") + "<span>直达商品</span>";
+    el.parentNode.replaceChild(a, el);
+  });
+})();
 </script>
 </body>
 </html>
